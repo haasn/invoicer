@@ -637,7 +637,7 @@ function draftView(id) {
     };
     const addItem = () => {
         const c = S.clients[draft.client] || {};
-        draft.items.push({ desc: "", qty: "1", unit: c.rate_unit || "C62", price: c.rate || "" });
+        draft.items.push({ desc: "", qty: "1", unit: c.rate_unit || "HUR", price: c.rate || "" });
         renderItems();
         changed();
         itemsBody.lastChild.querySelector("input").focus();
@@ -870,7 +870,7 @@ function clientForm(id) {
         ["title", "Default invoice title", "text", { placeholder: "e.g. Consulting" }],
         ["sender_email", "Your email on invoices (override)", "text", { placeholder: S.settings.sender.email }],
         ["rate", "Default price for new rows", "text"],
-        ["rate_unit", "Default unit for new rows", "select", { options: units, default: "C62" }],
+        ["rate_unit", "Default unit for new rows", "select", { options: units, default: "HUR" }],
         ["archived", "Archived (hide from new invoices)", "check"],
     ].filter(Boolean);
 
